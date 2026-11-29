@@ -1,10 +1,10 @@
 import os
 from setuptools import setup, find_packages
 
-blender_build = os.environ.get("BLENDER_BUILD") == "1"
+without_numpy = os.environ.get("WITHOUT_NUMPY") == "1"
 
-if blender_build:
-    package_name = "simisa-blender"
+if without_numpy:
+    package_name = "simisa-nonumpy"
     install_requires = []
 else:
     package_name = "simisa"
