@@ -87,7 +87,7 @@ def test_local_tsection_load(global_storage):
     assert tsection.tracksections.track_sections[50002].section_curve.angle == -0.24980959867703895
     assert tsection.tracksections.track_sections[50002].section_skew is None
     assert tsection.tracksections.track_sections[50002].water_scoop is None
-    assert tsection.sectionidx.track_paths[50009].section_index == 50009
+    assert tsection.sectionidx.track_paths[50009].path_index == 50009
     assert tsection.sectionidx.track_paths[50009].track_sections == [50019]
 
 

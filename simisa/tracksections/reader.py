@@ -524,7 +524,7 @@ def read_tsectionidx(reader: BlockReader) -> TSectionIdx:
 
         trackpath_block.verify_id(TokenID.TrackPath)
 
-        section_index = trackpath_block.read_uint()
+        path_index = trackpath_block.read_uint()
         num_sections = trackpath_block.read_uint()
         track_sections: List[int] = []
 
@@ -532,7 +532,7 @@ def read_tsectionidx(reader: BlockReader) -> TSectionIdx:
             track_sections.append(trackpath_block.read_uint())
         
         trackpath = TrackPath(
-            section_index=section_index,
+            path_index=path_index,
             track_sections=track_sections
         )
         tsectionidx.add_path(trackpath)

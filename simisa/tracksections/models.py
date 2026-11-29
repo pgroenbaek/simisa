@@ -127,12 +127,12 @@ class SectionIdx:
 
 @dataclass
 class TrackPath:
-    section_index: int
+    path_index: int
     track_sections: List[int]
 
     def __repr__(self):
         return (
-            f"TrackPath(section_index={self.section_index}, "
+            f"TrackPath(path_index={self.path_index}, "
             f"track_sections (len={len(self.track_sections)}))"
         )
 
@@ -141,7 +141,7 @@ class TSectionIdx:
     track_paths: Dict[int, TrackPath] = field(default_factory=dict)
 
     def add_path(self, path: TrackPath):
-        self.track_paths[path.section_index] = path
+        self.track_paths[path.path_index] = path
 
     def __add__(self, other):
         if not isinstance(other, TSectionIdx):
